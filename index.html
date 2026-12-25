@@ -1,11 +1,11 @@
 <!doctype html>
 <meta charset="UTF-8">
-<title>My Chess</title>
+<title>Chess Era</title>
 <style>
   #board { display: grid; grid-template-columns: repeat(8, 44px); }
   button { width: 44px; height: 44px; font-size: 30px; border: 0; padding: 0; }
 </style>
-<h2>My Chess</h2>
+<h2>Chess Era</h2>
 <h3 id="status"></h3>
 <button id="new" style="width:auto;padding:0 12px;font-size:16px">New Game</button>
 <div id="board">Loading...</div>
@@ -18,9 +18,9 @@
 
   function draw() {
         const player = game.turn() === 'w' ? 'Orange' : 'Black'
-    let message = player + ' ki baari'
+    let message = player + ' ki move'
     if (game.isCheck()) message = player + ' ko check hai!'
-    if (game.isDraw()) message = 'Game draw ho gayi'
+    if (game.isDraw()) message = 'Game Ready'
     if (game.isCheckmate()) message = 'Checkmate! ' + (player === 'Orange' ? 'Black' : 'Orange') + ' jeet gaya'
     document.getElementById('status').textContent = message
     board.innerHTML = ''
