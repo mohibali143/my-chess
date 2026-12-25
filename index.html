@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="UTF-8">
+<title>My Chess</title>
+<style>
+  #board { display: grid; grid-template-columns: repeat(8, 44px); }
+  button { width: 44px; height: 44px; font-size: 30px; border: 0; padding: 0; }
+</style>
+<h2>My Chess</h2>
+<h3 id="status"></h3>
+<button id="new" style="width:auto;padding:0 12px;font-size:16px">New Game</button>
+<div id="board">Loading...</div>
+<script type="module">
+  import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm'
+  const game = new Chess()
+  const icons = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }
+  const board = document.getElementById('board')
+  let selected = null
+
+  function draw() {
+        const player = game.turn() === 'w' ? 'Orange' : 'Black'
+    let message = player + ' ki baari'
+    if (game.isCheck()) message = player + ' ko check hai!'
+    if (game.isDraw()) message = 'Game draw ho gayi'
+    if (game.isCheckmate()) message = 'Checkmate! ' + (player === 'Orange' ? 'Black' : 'Orange') + ' jeet gaya'
+    document.getElementById('status').textContent = message
+    board.innerHTML = ''
+    game.board().forEach((row, r) => row.forEach((piece, c) => {
+      const name = 'abcdefgh'[c] + (8 - r)
+      const square = document.createElement('button')
+      square.style.background = (r + c) % 2 ? '#769656' : '#eeeed2'
+      if (name === selected) square.style.background = '#f6f669'
+      if (piece) {
+        square.textContent = icons[piece.type]
+        square.style.color = piece.color === 'w' ? '#d97706' : '#000'
+      }
+      square.onclick = () => click(name)
+      board.appendChild(square)
+    }))
+  }
+
+  function click(name) {
+    if (selected) {
+      try { game.move({ from: selected, to: name, promotion: 'q' }) } catch {}
+      selected = null
+    } else if (game.get(name)?.color === game.turn()) {
+      selected = name
+    }
+    draw()
+  }
+    document.getElementById('new').onclick = () => {
+    game.reset()
+    selected = null
+    draw()
+  }
+
+  draw()
+</script>
